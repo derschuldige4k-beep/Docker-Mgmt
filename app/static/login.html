@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de" data-theme="aero">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anmelden · Docker Frutiges Management</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/themes.css">
+  <script src="/static/theme-init.js"></script>
+  <script src="/static/login.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span class="bubble" style="width:180px;height:180px;left:70%;top:60px"></span>
+    <span class="bubble" style="width:90px;height:90px;left:12%;top:120px"></span>
+    <span class="bubble" style="width:54px;height:54px;left:80%;top:380px"></span>
+    <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9f06a"/><stop offset="1" stop-color="#4fb81c"/></linearGradient>
+        <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe040"/><stop offset="1" stop-color="#2f9410"/></linearGradient>
+      </defs>
+      <path d="M0 90 C 300 20, 620 40, 900 90 S 1300 120, 1440 60 L1440 200 L0 200 Z" fill="url(#h1)" opacity=".85"/>
+      <path d="M0 140 C 260 90, 560 110, 820 140 S 1250 170, 1440 120 L1440 200 L0 200 Z" fill="url(#h2)"/>
+    </svg>
+  </div>
+
+  <main class="login-wrap">
+    <form class="glass card login-card" id="login-form" novalidate>
+      <div class="brand">
+        <div class="sun" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b4300" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </div>
+        <div>
+          <h1>Homeserver</h1>
+          <p>Docker Frutiges Management</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="username">Benutzername</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Passwort</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+
+      <p id="login-error" class="error" role="alert" hidden></p>
+
+      <button class="btn btn-y btn-wide" id="login-btn" type="submit">Anmelden</button>
+    </form>
+  </main>
+</body>
+</html>
