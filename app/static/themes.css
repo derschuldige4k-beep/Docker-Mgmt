@@ -1,0 +1,204 @@
+/* Docker Frutiges Management – zusätzliche Designs.
+   Das Standard-Design "Frutiger Aero" steht in style.css.
+   Jedes Design hier überschreibt nur, was anders aussehen soll.
+   Umschalten über <html data-theme="...">. */
+
+/* Blasen und Hügel gehören nur zu Frutiger Aero */
+[data-theme="skeuo"] .sky,
+[data-theme="metro"] .sky,
+[data-theme="glass"] .sky { display: none; }
+
+
+/* ==========================================================
+   Skeuomorph (2010): Nadelstreifen, Navigationsleiste mit
+   Verlauf, gruppierte weiße Listen, Glanz auf den Icons
+   ========================================================== */
+[data-theme="skeuo"] {
+  --ink: #111;
+  --ink-2: #4c566c;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: repeating-linear-gradient(90deg, #c5ccd4 0 5px, #cbd2d8 5px 8px) fixed;
+}
+[data-theme="skeuo"] .glass {
+  background: #fff;
+  border: 1px solid #a7abb0;
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+[data-theme="skeuo"] .glass::before { display: none; }
+
+[data-theme="skeuo"] .topbar {
+  background: linear-gradient(#7c8fa9, #5b7192 50%, #536a8c 50%, #435a7c);
+  border: 1px solid #2d3642;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 4px rgba(0,0,0,.35);
+}
+[data-theme="skeuo"] .brand h1,
+[data-theme="skeuo"] .brand p,
+[data-theme="skeuo"] .theme-pick span { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.5); }
+[data-theme="skeuo"] .sun {
+  position: relative; border-radius: 11px;
+  background: linear-gradient(#ffe26b, #f5a800); border: 1px solid #9c6a00;
+  box-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+[data-theme="skeuo"] .sun::after,
+[data-theme="skeuo"] .orb::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 50%;
+  border-radius: inherit; border-bottom-left-radius: 50% 6px; border-bottom-right-radius: 50% 6px;
+  background: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.15));
+  pointer-events: none;
+}
+[data-theme="skeuo"] .chip {
+  border-radius: 6px; background: linear-gradient(#f4f6f9, #d9dfe7);
+  border: 1px solid #2f4566; color: #2b3a52;
+}
+[data-theme="skeuo"] .btn {
+  border-radius: 6px; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+  background: linear-gradient(#93a7c3, #6a83a8 50%, #5c779e 50%, #5574a0);
+  border: 1px solid #2f4566;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 0 rgba(255,255,255,.25);
+}
+[data-theme="skeuo"] .theme-pick select {
+  border-radius: 6px; color: #2b3a52;
+  background: linear-gradient(#fff, #e2e6ec); border: 1px solid #2f4566;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255,255,255,.25);
+}
+[data-theme="skeuo"] .tile strong { color: #000; }
+
+/* Container-Liste als gruppierte Tabelle */
+[data-theme="skeuo"] .panel { background: transparent; border: none; box-shadow: none; padding: 0; }
+[data-theme="skeuo"] .panel-head { padding: 0 10px; }
+[data-theme="skeuo"] .panel-head h2,
+[data-theme="skeuo"] .muted { color: #4c566c; text-shadow: 0 1px 0 #fff; }
+[data-theme="skeuo"] .list {
+  gap: 0; background: #fff; border: 1px solid #a7abb0; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="skeuo"] .row {
+  border-radius: 0; background: #fff; border: none; border-bottom: 1px solid #d9d9d9; box-shadow: none;
+}
+[data-theme="skeuo"] .row:last-child { border-bottom: none; }
+[data-theme="skeuo"] .row.is-unhealthy { background: #fff8d6; }
+[data-theme="skeuo"] .orb { position: relative; border-radius: 9px; box-shadow: 0 1px 2px rgba(0,0,0,.45); }
+[data-theme="skeuo"] .name { color: #000; }
+[data-theme="skeuo"] .image,
+[data-theme="skeuo"] .since { color: #6d6d72; }
+[data-theme="skeuo"] .project { border-radius: 4px; background: #e9edf2; border-color: #b9c3cf; color: #4c566c; }
+
+
+/* ==========================================================
+   Metro (Kacheln): flach, eckig, kräftige Farbflächen,
+   dunkler Hintergrund, dünne große Schrift
+   ========================================================== */
+[data-theme="metro"] {
+  --ink: #fff;
+  --ink-2: #d4cfe8;
+  --font: "Segoe UI", "Selawik", system-ui, sans-serif;
+  background: #1d1440;
+}
+[data-theme="metro"] .glass {
+  background: transparent; border: none; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+[data-theme="metro"] .glass::before { display: none; }
+[data-theme="metro"] .topbar { padding: 0 0 8px; }
+[data-theme="metro"] .brand h1 { font-size: 44px; font-weight: 300; }
+[data-theme="metro"] .sun { border-radius: 0; background: #e3a21a; border: none; box-shadow: none; }
+[data-theme="metro"] .sun svg { stroke: #fff; }
+[data-theme="metro"] .chip { border-radius: 0; background: transparent; border: 2px solid #fff; color: #fff; }
+[data-theme="metro"] .btn {
+  border-radius: 0; background: transparent; border: 2px solid #fff; color: #fff; box-shadow: none;
+}
+[data-theme="metro"] .btn:hover { filter: none; background: rgba(255,255,255,.15); }
+[data-theme="metro"] .theme-pick span { color: #fff; font-weight: 600; }
+[data-theme="metro"] .theme-pick select {
+  border-radius: 0; background: #fff; color: #000; border: 2px solid #fff; box-shadow: none;
+}
+[data-theme="metro"] :focus-visible { outline-color: #fff; }
+
+/* Kacheln als Farbflächen */
+[data-theme="metro"] .tiles { gap: 8px; }
+[data-theme="metro"] .tile { min-height: 120px; align-items: flex-end; padding: 14px 16px; }
+[data-theme="metro"] .tile .dot { display: none; }
+[data-theme="metro"] .tile strong { font-size: 44px; font-weight: 300; color: #fff; }
+[data-theme="metro"] .tile span:not(.dot) { color: #fff; font-weight: 600; }
+[data-theme="metro"] .t-running { background: #007a00; }
+[data-theme="metro"] .t-unhealthy { background: #b8431f; }
+[data-theme="metro"] .t-stopped { background: #4d4d4d; }
+[data-theme="metro"] .t-total { background: #1e5fb3; }
+
+/* Liste */
+[data-theme="metro"] .panel { padding: 0; }
+[data-theme="metro"] .panel-head h2 { font-size: 30px; font-weight: 300; }
+[data-theme="metro"] .list { gap: 6px; }
+[data-theme="metro"] .row { border-radius: 0; background: rgba(255,255,255,.08); border: none; box-shadow: none; }
+[data-theme="metro"] .row.is-unhealthy { background: rgba(184,67,31,.45); }
+[data-theme="metro"] .orb { border-radius: 0; box-shadow: none; text-shadow: none; }
+[data-theme="metro"] .orb.yellow { background: #e3a21a; }
+[data-theme="metro"] .orb.blue { background: #2d89ef; }
+[data-theme="metro"] .orb.green { background: #00a300; }
+[data-theme="metro"] .orb.aqua { background: #00aba9; }
+[data-theme="metro"] .name { font-weight: 600; }
+[data-theme="metro"] .project { border-radius: 0; background: transparent; border-color: rgba(255,255,255,.5); color: #e6e3f3; }
+[data-theme="metro"] .status { border-radius: 0; color: #fff; }
+[data-theme="metro"] .status .sdot { display: none; }
+[data-theme="metro"] .status.running { background: #007a00; }
+[data-theme="metro"] .status.unhealthy { background: #b8431f; }
+[data-theme="metro"] .status.starting { background: #8a6d00; }
+[data-theme="metro"] .status.stopped { background: #5a5a5a; }
+[data-theme="metro"] .error { border-radius: 0; }
+
+
+/* ==========================================================
+   Liquid Glass: farbiger Hintergrund, stark weichgezeichnete
+   Glasflächen mit Lichtkanten, große Rundungen
+   ========================================================== */
+[data-theme="glass"] {
+  --ink: #1c1c1e;
+  --ink-2: #3a3a3c;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 15% 20%, #ff9a62 0, rgba(255,154,98,0) 40%),
+    radial-gradient(circle at 85% 15%, #7aa8ff 0, rgba(122,168,255,0) 45%),
+    radial-gradient(circle at 70% 80%, #c86bff 0, rgba(200,107,255,0) 45%),
+    radial-gradient(circle at 20% 85%, #4fd1c5 0, rgba(79,209,197,0) 40%),
+    linear-gradient(135deg, #fde2e4, #e2ecff) fixed;
+}
+[data-theme="glass"] .glass {
+  background: rgba(255,255,255,.3);
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 28px;
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.3), 0 10px 40px rgba(40,30,80,.18);
+}
+[data-theme="glass"] .glass::before {
+  height: 100%;
+  background: radial-gradient(120% 60% at 20% 0%, rgba(255,255,255,.45), rgba(255,255,255,0) 60%);
+}
+[data-theme="glass"] .topbar { border-radius: 32px; }
+[data-theme="glass"] .panel { border-radius: 32px; }
+[data-theme="glass"] .tile { border-radius: 24px; }
+[data-theme="glass"] .sun {
+  background: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.85);
+  box-shadow: inset 0 1px 1px #fff, 0 4px 14px rgba(40,30,80,.15);
+}
+[data-theme="glass"] .sun svg { stroke: #b85f00; }
+[data-theme="glass"] .chip,
+[data-theme="glass"] .btn,
+[data-theme="glass"] .theme-pick select {
+  background: rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.75);
+  color: #1c1c1e;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.9), 0 4px 14px rgba(40,30,80,.15);
+}
+[data-theme="glass"] .row {
+  background: rgba(255,255,255,.34);
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+}
+[data-theme="glass"] .row.is-unhealthy { background: rgba(255,190,110,.45); border-color: rgba(255,210,140,.9); }
+[data-theme="glass"] .project { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.75); color: #3a3a3c; }

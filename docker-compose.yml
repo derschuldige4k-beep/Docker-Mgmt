@@ -1,0 +1,52 @@
+# Docker Frutiges Management – v0.1 (nur lesen)
+# Ablage auf dem Server: /mnt/data/docker/docker-frutiges-management/docker-compose.yml
+name: docker-frutiges-management
+
+services:
+  # Einziger Container mit Zugriff auf den Docker-Socket.
+  # Gibt nur lesende Container-Endpunkte frei (POST=0 -> kein Start/Stop/Löschen).
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:latest
+    container_name: dfm-socket-proxy
+    restart: unless-stopped
+    environment:
+      CONTAINERS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - dfm-internal
+    security_opt:
+      - no-new-privileges:true
+
+  # Weboberfläche. Spricht nur mit dem Socket-Proxy, nie direkt mit dem Socket.
+  app:
+    build: ./app
+    image: docker-frutiges-management:local
+    container_name: dfm-app
+    restart: unless-stopped
+    depends_on:
+      - socket-proxy
+    environment:
+      DOCKER_HOST: tcp://socket-proxy:2375
+      TZ: ${TZ:-Europe/Berlin}
+    # Nur an die LAN-IP des Servers gebunden (aus .env), nicht an alle Schnittstellen.
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${APP_PORT:-8088}:8000"
+    networks:
+      - dfm-internal
+      - dfm-web
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  # Ohne Internet und ohne Verbindung nach außen: nur App <-> Socket-Proxy.
+  dfm-internal:
+    internal: true
+  # Normales Netz, damit der Port der App im LAN erreichbar ist.
+  dfm-web: {}

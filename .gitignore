@@ -1,0 +1,8 @@
+# Secrets und lokale Einstellungen niemals ins Repo
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
