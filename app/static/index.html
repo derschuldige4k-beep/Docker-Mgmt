@@ -6,13 +6,7 @@
   <title>Docker Frutiges Management</title>
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/themes.css">
-  <script>
-    // Gespeichertes Design sofort setzen, damit die Seite nicht kurz im falschen Look aufblitzt.
-    try {
-      var t = localStorage.getItem("dfm-theme");
-      if (["aero", "skeuo", "metro", "glass"].indexOf(t) !== -1) document.documentElement.dataset.theme = t;
-    } catch (e) {}
-  </script>
+  <script src="/static/theme-init.js"></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -33,16 +27,15 @@
 
   <main class="wrap">
     <header class="glass topbar">
-      <div class="brand">
+      <a class="brand" href="#/">
         <div class="sun" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6b4300" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </div>
         <div>
           <h1>Homeserver</h1>
-          <p>Docker Frutiges Management</p>
+          <p>Docker Frutiges Management · v1.0</p>
         </div>
-      </div>
-      <span class="chip chip-info">Nur lesen · v0.1.1</span>
+      </a>
       <label class="theme-pick">
         <span>Design</span>
         <select id="theme">
@@ -56,27 +49,83 @@
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>
         Aktualisieren
       </button>
+      <button class="btn btn-y" id="logout" type="button">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>
+        Abmelden
+      </button>
     </header>
 
-    <section class="tiles" aria-label="Zusammenfassung">
-      <div class="glass tile t-running"><span class="dot running"></span><div><strong id="n-running">–</strong><span>Laufend</span></div></div>
-      <div class="glass tile t-unhealthy"><span class="dot unhealthy"></span><div><strong id="n-unhealthy">–</strong><span>Unhealthy</span></div></div>
-      <div class="glass tile t-stopped"><span class="dot stopped"></span><div><strong id="n-stopped">–</strong><span>Gestoppt</span></div></div>
-      <div class="glass tile t-total"><span class="dot total"></span><div><strong id="n-total">–</strong><span>Gesamt</span></div></div>
-    </section>
+    <p id="error" class="error" role="alert" hidden></p>
 
-    <section class="glass panel" aria-label="Container">
-      <div class="panel-head">
-        <h2>Container</h2>
-        <span id="updated" class="muted" aria-live="polite"></span>
+    <!-- Übersicht -->
+    <div id="view-list" class="view">
+      <section class="tiles" aria-label="Zusammenfassung">
+        <div class="glass tile t-running"><span class="dot running"></span><div><strong id="n-running">–</strong><span>Laufend</span></div></div>
+        <div class="glass tile t-unhealthy"><span class="dot unhealthy"></span><div><strong id="n-unhealthy">–</strong><span>Unhealthy</span></div></div>
+        <div class="glass tile t-stopped"><span class="dot stopped"></span><div><strong id="n-stopped">–</strong><span>Gestoppt</span></div></div>
+        <div class="glass tile t-total"><span class="dot total"></span><div><strong id="n-total">–</strong><span>Gesamt</span></div></div>
+      </section>
+
+      <section class="glass panel" aria-label="Container">
+        <div class="panel-head">
+          <h2>Container</h2>
+          <span id="updated" class="muted" aria-live="polite"></span>
+        </div>
+        <div id="list" class="list"></div>
+      </section>
+    </div>
+
+    <!-- Detailansicht -->
+    <div id="view-detail" class="view" hidden>
+      <section class="glass card detail-head">
+        <a class="btn btn-b" href="#/">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Übersicht
+        </a>
+        <div class="orb" id="d-orb" aria-hidden="true"></div>
+        <div class="d-title">
+          <h2 id="d-name"></h2>
+          <div class="image" id="d-image"></div>
+        </div>
+        <span class="status" id="d-status"><span class="sdot" aria-hidden="true"></span><span class="slabel"></span></span>
+        <div class="actions" id="d-actions">
+          <button class="btn btn-g" type="button" data-action="start">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Start
+          </button>
+          <button class="btn btn-o" type="button" data-action="stop">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Stop
+          </button>
+          <button class="btn btn-y" type="button" data-action="restart">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg>Neustart
+          </button>
+          <button class="btn btn-b" type="button" data-action="update">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Aktualisieren
+          </button>
+        </div>
+        <p class="note" id="d-note" hidden></p>
+      </section>
+
+      <div class="detail-grid">
+        <section class="glass card" aria-labelledby="h-general"><h3 id="h-general">Allgemein</h3><dl id="d-general"></dl></section>
+        <section class="glass card" aria-labelledby="h-net"><h3 id="h-net">Netzwerk &amp; Ports</h3><dl id="d-net"></dl></section>
+        <section class="glass card" aria-labelledby="h-mounts"><h3 id="h-mounts">Speicher</h3><dl id="d-mounts"></dl></section>
+        <section class="glass card" aria-labelledby="h-compose"><h3 id="h-compose">Compose</h3><dl id="d-compose"></dl></section>
       </div>
-      <p id="error" class="error" role="alert" hidden></p>
-      <div id="list" class="list"></div>
-    </section>
+
+      <section class="glass card" aria-labelledby="h-logs">
+        <div class="panel-head">
+          <h3 id="h-logs">Logs <span class="muted">(letzte 200 Zeilen)</span></h3>
+          <button class="btn btn-b" id="d-logs-refresh" type="button">Logs neu laden</button>
+        </div>
+        <pre class="logs" id="d-logs" tabindex="0" aria-label="Log-Ausgabe"></pre>
+      </section>
+    </div>
   </main>
 
+  <div class="glass toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <template id="row-tpl">
-    <div class="row">
+    <a class="row">
       <div class="orb" aria-hidden="true"></div>
       <div class="info">
         <div class="name-line"><span class="name"></span><span class="project"></span></div>
@@ -86,7 +135,8 @@
         <span class="status"><span class="sdot" aria-hidden="true"></span><span class="slabel"></span></span>
         <span class="since"></span>
       </div>
-    </div>
+      <svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
   </template>
 </body>
 </html>

@@ -1,17 +1,25 @@
-# Docker Frutiges Management – v0.1 (nur lesen)
+# Docker Frutiges Management – v1.0
 # Ablage auf dem Server: /mnt/data/docker/docker-frutiges-management/docker-compose.yml
 name: docker-frutiges-management
 
 services:
   # Einziger Container mit Zugriff auf den Docker-Socket.
-  # Gibt nur lesende Container-Endpunkte frei (POST=0 -> kein Start/Stop/Löschen).
+  # Ab v1.0 mit Schreibrechten (Start/Stop/Neustart/Aktualisieren) -> die App ist durch Login geschützt.
   socket-proxy:
     image: tecnativa/docker-socket-proxy:latest
     container_name: dfm-socket-proxy
     restart: unless-stopped
     environment:
       CONTAINERS: 1
-      POST: 0
+      IMAGES: 1        # Images laden (Aktualisieren)
+      NETWORKS: 1      # docker compose prüft Netzwerke
+      VOLUMES: 1       # docker compose prüft Volumes
+      INFO: 1
+      POST: 1          # erlaubt ändernde Anfragen
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 1
+      # Weiterhin gesperrt: EXEC, BUILD, SECRETS, SWARM, SYSTEM, AUTH u. a.
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
@@ -30,6 +38,15 @@ services:
     environment:
       DOCKER_HOST: tcp://socket-proxy:2375
       TZ: ${TZ:-Europe/Berlin}
+      DFM_USERNAME: ${DFM_USERNAME:-}
+      DFM_PASSWORD_HASH: ${DFM_PASSWORD_HASH:-}
+      DFM_COOKIE_SECURE: ${DFM_COOKIE_SECURE:-false}
+      DFM_SESSION_HOURS: ${DFM_SESSION_HOURS:-12}
+      DFM_PROJECT: docker-frutiges-management
+      COMPOSE_ROOT: ${COMPOSE_ROOT:-/mnt/data/docker}
+    # compose-Dateien der Dienste, nur lesend und unter demselben Pfad wie auf dem Server.
+    volumes:
+      - ${COMPOSE_ROOT:-/mnt/data/docker}:${COMPOSE_ROOT:-/mnt/data/docker}:ro
     # Nur an die LAN-IP des Servers gebunden (aus .env), nicht an alle Schnittstellen.
     ports:
       - "${BIND_IP:-127.0.0.1}:${APP_PORT:-8088}:8000"
